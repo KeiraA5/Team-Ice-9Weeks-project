@@ -1,0 +1,93 @@
+from customer import Customer
+from LemondStandRecipe import recipe
+from LemondStandRecipe import recipeStats
+import random
+dayCount = "On"
+mainloop = 0
+money = 75
+Ice = 10
+Lemonds = 10
+Sugar = 10
+days = 1
+income = 0
+customers = []
+for i in range(1,10):
+    customers.append(Customer())
+while mainloop == 0:
+    choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
+    if choices == 4:
+        recipe()
+    if choices == 3:
+        print("Game ended")
+        mainloop = 1
+    elif choices > 4 or choices < 1:
+        print("Invaild answer. Try again")
+    elif choices == 1:
+        if money >= 0:
+            ItemsChoice = int(input("1[Ice] 2[Lemonds] 3[Sugar]"))
+            if ItemsChoice == 1:
+                count = int(input("How much items do you want: "))
+                while count > 0:
+                    if money < count or 0:
+                        print("You don't have enough money!")
+                        count = 0
+                    else:
+                        count -= 1
+                        money -= 1
+                        Ice += 1
+                else:
+                    print("Your money is now at: ",money)
+                    print("Your Ice is now at: ",Ice)
+            elif ItemsChoice == 2:
+                count = int(input("How much items do you want: "))
+                while count > 0:
+                    if money < count or 0:
+                        print("You don't have enough money!")
+                        count = 0
+                    else:
+                        count -= 1
+                        money -= 1
+                        Lemonds += 1
+                else:
+                    print("Your money is now at: ",money)
+                    print("Your Lemonds is now at: ",Lemonds)
+            elif ItemsChoice == 3:
+                count = int(input("How much items do you want: "))
+                while count > 0:
+                    if money < count or 0:
+                        print("You don't have enough money!")
+                        count = 0
+                    else:
+                        count -= 1
+                        money -= 1
+                        Sugar += 1
+                else:
+                    print("Your money is now at: ",money)
+                    print("Your Sugar is now at: ",Sugar)
+    elif choices == 2:
+        while days < 8: #Main problem right now. Need a day system that works.
+            start = input("Would you like to start the day (Y/N): ")
+            if start == 'Y':
+                print("Starting game")
+                dayCount = 1
+                while dayCount == 1:
+                    if customers[0].get_customer_attributes()["Ice"] > recipeStats()["ice"]:
+                        print("true")
+                        buy = random.randint(1,3)
+                        if buy > 2 :
+                            print("A customer has baught your lemonade")
+                            income += recipeStats()["price"]
+                        else:
+                            print("Customer thinks your lemonade is to cold")
+                    Ice -= 1
+                    Lemonds -= 1
+                    Sugar -= 1
+                    if Ice < 1 :
+                        print("Day",days," has ended, you made: ",income," dollars")
+                        money += income
+                        income = 0
+                        days += 1
+                        dayCount = 0
+                        break
+            else:
+                break   
