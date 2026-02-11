@@ -11,7 +11,7 @@ Sugar = 10
 days = 1
 income = 0
 customers = []
-for i in range(1,10):
+for i in range(1,3):
     customers.append(Customer())
 while mainloop == 0:
     choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
@@ -71,14 +71,18 @@ while mainloop == 0:
                 print("Starting game")
                 dayCount = 1
                 while dayCount == 1:
-                    if customers[0].get_customer_attributes()["Ice"] > recipeStats()["ice"]:
-                        print("true")
-                        buy = random.randint(1,3)
-                        if buy > 2 :
-                            print("A customer has baught your lemonade")
-                            income += recipeStats()["price"]
-                        else:
-                            print("Customer thinks your lemonade is to cold")
+                    if customers[0].get_customer_attributes()["sweetness"] > recipeStats()["sweetness"]:
+                        buy1 = random.randint(2,3)
+                        if buy1 >= 2:
+                            if customers[0].get_customer_attributes()["Ice"] > recipeStats()["ice"]:
+                                buy = random.randint(2,3)
+                                if buy > 2 :
+                                    print("A customer has baught your lemonade")
+                                    income += recipeStats()["price"]
+                                else:
+                                    print("Customer thinks your lemonade is to cold")
+                    else:
+                        print("A customer thinks your lemonade is too sweet")
                     Ice -= 1
                     Lemonds -= 1
                     Sugar -= 1
