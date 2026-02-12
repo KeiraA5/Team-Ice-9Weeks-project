@@ -11,7 +11,7 @@ class Customer:
     def __init__(self, sweetness_preference=None, ice_preference=None, price_point=None):
         self.sweetness_preference = (
             sweetness_preference if sweetness_preference is not None
-            else random.randint(3,7)
+            else random.randint(0,7)
         )
         self.ice_preference = (
             ice_preference if ice_preference is not None

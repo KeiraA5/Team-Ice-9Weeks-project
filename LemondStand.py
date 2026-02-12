@@ -2,6 +2,7 @@ from customer import Customer
 from LemondStandRecipe import recipe
 from LemondStandRecipe import recipeStats
 import random
+from time import sleep
 dayCount = "On"
 mainloop = 0
 money = 75
@@ -10,9 +11,7 @@ Lemonds = 10
 Sugar = 10
 days = 1
 income = 0
-customers = []
-for i in range(1,3):
-    customers.append(Customer())
+maxCustomers = 0
 while mainloop == 0:
     choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
     if choices == 4:
@@ -71,21 +70,29 @@ while mainloop == 0:
                 print("Starting game")
                 dayCount = 1
                 while dayCount == 1:
-                    if customers[0].get_customer_attributes()["sweetness"] > recipeStats()["sweetness"]:
-                        buy1 = random.randint(2,3)
-                        if buy1 >= 2:
+                    customers = []
+                    for i in range(0,4):
+                        customers.append(Customer())
+                    if customers[0].get_customer_attributes()["price"] > recipeStats()["price"]:
+                        if customers[0].get_customer_attributes()["sweetness"] > recipeStats()["sweetness"]:
                             if customers[0].get_customer_attributes()["Ice"] > recipeStats()["ice"]:
-                                buy = random.randint(2,3)
-                                if buy > 2 :
                                     print("A customer has baught your lemonade")
                                     income += recipeStats()["price"]
-                                else:
-                                    print("Customer thinks your lemonade is to cold")
+                            else:
+                                print("customer thinks your lemonade is to cold")
+                        else:
+                            print("A customer thinks your lemonade is to expensive")
+                    elif customers[0].get_customer_attributes()["sweetness"] < recipeStats()["sweetness"]:
+                        print("A customer thinks your lemonade is not sweet enough")
+                    elif customers[0].get_customer_attributes()["Ice"] < recipeStats()["ice"]:
+                        print("A customer thinks your lemonade is not cold enough")
+
                     else:
                         print("A customer thinks your lemonade is too sweet")
                     Ice -= 1
                     Lemonds -= 1
                     Sugar -= 1
+                    sleep(random.random()*2)
                     if Ice < 1 :
                         print("Day",days," has ended, you made: ",income," dollars")
                         money += income
