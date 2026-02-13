@@ -25,7 +25,7 @@ while mainloop == 0:
         if money >= 0:
             ItemsChoice = int(input("1[Ice] 2[Lemonds] 3[Sugar]"))
             if ItemsChoice == 1:
-                count = int(input("How much items do you want: "))
+                count = int(input("How much items do you want(1$ : 10 Ice): "))
                 while count > 0:
                     if money < count or 0:
                         print("You don't have enough money!")
@@ -33,12 +33,12 @@ while mainloop == 0:
                     else:
                         count -= 1
                         money -= 1
-                        Ice += 1
+                        Ice += 10
                 else:
                     print("Your money is now at: ",money)
                     print("Your Ice is now at: ",Ice)
             elif ItemsChoice == 2:
-                count = int(input("How much items do you want: "))
+                count = int(input("How much items do you want(1$ : 10 Lemonds): "))
                 while count > 0:
                     if money < count or 0:
                         print("You don't have enough money!")
@@ -46,12 +46,12 @@ while mainloop == 0:
                     else:
                         count -= 1
                         money -= 1
-                        Lemonds += 1
+                        Lemonds += 10
                 else:
                     print("Your money is now at: ",money)
                     print("Your Lemonds is now at: ",Lemonds)
             elif ItemsChoice == 3:
-                count = int(input("How much items do you want: "))
+                count = int(input("How much items do you want(1$ : 10 ): "))
                 while count > 0:
                     if money < count or 0:
                         print("You don't have enough money!")
@@ -59,7 +59,7 @@ while mainloop == 0:
                     else:
                         count -= 1
                         money -= 1
-                        Sugar += 1
+                        Sugar += 10
                 else:
                     print("Your money is now at: ",money)
                     print("Your Sugar is now at: ",Sugar)
@@ -73,9 +73,9 @@ while mainloop == 0:
                     customers = []
                     for i in range(0,4):
                         customers.append(Customer())
-                    if customers[0].get_customer_attributes()["price"] > recipeStats()["price"]:
-                        if customers[0].get_customer_attributes()["sweetness"] > recipeStats()["sweetness"]:
-                            if customers[0].get_customer_attributes()["Ice"] > recipeStats()["ice"]:
+                    if customers[0].get_customer_attributes()["price"] >= recipeStats()["price"]:
+                        if customers[0].get_customer_attributes()["sweetness"] >= recipeStats()["sweetness"]:
+                            if customers[0].get_customer_attributes()["Ice"] >= recipeStats()["ice"]:
                                     print("A customer has baught your lemonade")
                                     income += recipeStats()["price"]
                             else:
@@ -100,5 +100,20 @@ while mainloop == 0:
                         days += 1
                         dayCount = 0
                         break
+                    elif Lemonds < 1 :
+                        print("Day",days," has ended, you made: ",income," dollars")
+                        money += income
+                        income = 0
+                        days += 1
+                        dayCount = 0
+                        break
+                    elif Sugar < 1 :
+                        print("Day",days," has ended, you made: ",income," dollars")
+                        money += income
+                        income = 0
+                        days += 1
+                        dayCount = 0
+                        break
+
             else:
                 break   
