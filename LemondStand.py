@@ -81,18 +81,18 @@ while mainloop == 0:
                             else:
                                 print("customer thinks your lemonade is to cold")
                         else:
-                            print("A customer thinks your lemonade is to expensive")
+                            print("A customer thinks your lemonade is to sweet")
                     elif customers[0].get_customer_attributes()["sweetness"] < recipeStats()["sweetness"]:
                         print("A customer thinks your lemonade is not sweet enough")
                     elif customers[0].get_customer_attributes()["Ice"] < recipeStats()["ice"]:
                         print("A customer thinks your lemonade is not cold enough")
 
                     else:
-                        print("A customer thinks your lemonade is too sweet")
+                        print("A customer thinks your lemonade is too expensive")
                     Ice -= 1
                     Lemonds -= 1
                     Sugar -= 1
-                    sleep(random.random()*2)
+                    sleep(random.random()*0.2)
                     if Ice < 1 :
                         print("Day",days," has ended, you made: ",income," dollars")
                         money += income
