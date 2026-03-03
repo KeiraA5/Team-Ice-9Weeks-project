@@ -5,6 +5,7 @@ import random
 from time import sleep
 dayCount = "On"
 mainloop = 0
+gameloop = 0
 money = 75
 Ice = 10
 Lemonds = 10
@@ -12,6 +13,30 @@ Sugar = 10
 days = 1
 income = 0
 maxCustomers = 0
+while gameloop == 0:
+    try:
+        gamemode = int(input("Chose a mode. 1[Easy] 2[Normal] 3[Hard] 4[Demon]"))
+        if gamemode == 1:
+            money = 400
+            print("Easy mode. +400$")
+            gameloop = 1
+        elif gamemode == 2:
+            money = 175
+            print("Normal mode. +175$")
+            gameloop = 1
+        elif gamemode == 3:
+            money = 125
+            print("Hard mode. +125")
+            gameloop = 1
+        elif gamemode == 4:
+            money = 75
+            print("Demon mode.(: +75")
+            gameloop = 1
+        elif gamemode < 4 or gamemode > 1:
+            print("Invalid answer. Try again")
+            continue
+    except ValueError:
+        print("Invalid answer. Try again")
 while mainloop == 0:
     try:
         choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
