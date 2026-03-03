@@ -73,8 +73,11 @@ while mainloop == 0:
             except ValueError:
                 print("Invaild answer. Try again")
     elif choices == 2:
-        while days < 8: #Main problem right now. Need a day system that works.
-            start = input("Would you like to start the day (Y/N): ")
+        while days < 8:
+            try:
+                start = input("Would you like to start the day (Y/N): ")
+            except ValueError:
+                print("Invaild answer. Try again")
             if start == 'Y':
                 print("Starting game")
                 dayCount = 1
