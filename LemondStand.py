@@ -13,7 +13,11 @@ days = 1
 income = 0
 maxCustomers = 0
 while mainloop == 0:
-    choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
+    try:
+        choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
+    except ValueError:
+        print("Invaild answer. Try again")
+        continue
     if choices == 4:
         recipe()
     if choices == 3:
@@ -23,46 +27,51 @@ while mainloop == 0:
         print("Invaild answer. Try again")
     elif choices == 1:
         if money >= 0:
-            ItemsChoice = int(input("1[Ice] 2[Lemonds] 3[Sugar]"))
-            if ItemsChoice == 1:
-                count = int(input("How much items do you want(1$ : 10 Ice): "))
-                while count > 0:
-                    if money < count or 0:
-                        print("You don't have enough money!")
-                        count = 0
+            try: 
+                ItemsChoice = int(input("1[Ice] 2[Lemonds] 3[Sugar]"))
+                if ItemsChoice > 3 or ItemsChoice < 1:
+                    print('Invaild answer. Try again')
+                if ItemsChoice == 1:
+                    count = int(input("How much items do you want(5$ : 10 Ice): "))
+                    while count > 0:
+                        if money < count or 0:
+                            print("You don't have enough money!")
+                            count = 0
+                        else:
+                            count -= 1
+                            money -= 5
+                            Ice += 10
                     else:
-                        count -= 1
-                        money -= 1
-                        Ice += 10
-                else:
-                    print("Your money is now at: ",money)
-                    print("Your Ice is now at: ",Ice)
-            elif ItemsChoice == 2:
-                count = int(input("How much items do you want(1$ : 10 Lemonds): "))
-                while count > 0:
-                    if money < count or 0:
-                        print("You don't have enough money!")
-                        count = 0
+                        print("Your money is now at: ",money)
+                        print("Your Ice is now at: ",Ice)
+                elif ItemsChoice == 2:
+                    count = int(input("How much items do you want(5$ : 10 Lemonds): "))
+                    while count > 0:
+                        if money < count or 0:
+                            print("You don't have enough money!")
+                            count = 0
+                        else:
+                            count -= 1
+                            money -= 5
+                            Lemonds += 10
                     else:
-                        count -= 1
-                        money -= 1
-                        Lemonds += 10
-                else:
-                    print("Your money is now at: ",money)
-                    print("Your Lemonds is now at: ",Lemonds)
-            elif ItemsChoice == 3:
-                count = int(input("How much items do you want(1$ : 10 ): "))
-                while count > 0:
-                    if money < count or 0:
-                        print("You don't have enough money!")
-                        count = 0
+                        print("Your money is now at: ",money)
+                        print("Your Lemonds is now at: ",Lemonds)
+                elif ItemsChoice == 3:
+                    count = int(input("How much items do you want(5$ : 10 ): "))
+                    while count > 0:
+                        if money < count or 0:
+                            print("You don't have enough money!")
+                            count = 0
+                        else:
+                            count -= 1
+                            money -= 5
+                            Sugar += 10
                     else:
-                        count -= 1
-                        money -= 1
-                        Sugar += 10
-                else:
-                    print("Your money is now at: ",money)
-                    print("Your Sugar is now at: ",Sugar)
+                        print("Your money is now at: ",money)
+                        print("Your Sugar is now at: ",Sugar)
+            except ValueError:
+                print("Invaild answer. Try again")
     elif choices == 2:
         while days < 8: #Main problem right now. Need a day system that works.
             start = input("Would you like to start the day (Y/N): ")
