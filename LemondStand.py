@@ -14,6 +14,10 @@ days = 1
 income = 0
 maxCustomers = 0
 while gameloop == 0:
+    if days <= 8:
+        print(f"It is currently day {days}")
+    else:
+        print("You have finshed the game with out going bankrupt. Good Job!")
     try:
         gamemode = int(input("Chose a mode. 1[Easy] 2[Normal] 3[Hard] 4[Demon]"))
         if gamemode == 1:
