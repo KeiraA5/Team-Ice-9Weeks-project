@@ -102,6 +102,10 @@ while mainloop == 0:
                     else:
                         print("Your money is now at: ",money)
                         print("Your Sugar is now at: ",Sugar)
+                if money <= 0:
+                    print("You went bankrupt")
+                    mainloop = 1
+
             except ValueError:
                 print("Invaild answer. Try again")
     elif choices == 2:
@@ -134,16 +138,16 @@ while mainloop == 0:
                                             print("A customer has baught your lemonade.✅")
                                             income += recipeStats()["price"]
                                     else:
-                                        print("customer thinks your lemonade is to cold")
+                                        print("customer thinks your lemonade is to cold❌")
                                 else:
-                                    print("A customer thinks your lemonade is to sweet")
+                                    print("A customer thinks your lemonade is to sweet❌")
                             elif customers[0].get_customer_attributes()["sweetness"] < recipeStats()["sweetness"]:
-                                print("A customer thinks your lemonade is not sweet enough")
+                                print("A customer thinks your lemonade is not sweet enough❌")
                             elif customers[0].get_customer_attributes()["Ice"] < recipeStats()["ice"]:
-                                print("A customer thinks your lemonade is not cold enough")
+                                print("A customer thinks your lemonade is not cold enough❌")
 
                             else:
-                                print("A customer thinks your lemonade is too expensive")
+                                print("A customer thinks your lemonade is too expensive❌")
                             Ice -= 1
                             Lemonds -= 1
                             Sugar -= 1
