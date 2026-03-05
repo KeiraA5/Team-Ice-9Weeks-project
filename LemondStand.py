@@ -42,6 +42,9 @@ while gameloop == 0:
     except ValueError:
         print("Invalid answer. Try again")
 while mainloop == 0:
+    if days == 9:
+        print("You have gotten to day 8 congrats!")
+        mainloop = 1
     try:
         choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
     except ValueError:
@@ -61,100 +64,111 @@ while mainloop == 0:
                 if ItemsChoice > 3 or ItemsChoice < 1:
                     print('Invaild answer. Try again')
                 if ItemsChoice == 1:
-                    count = int(input("How much items do you want(5$ : 10 Ice): "))
+                    count = int(input("How much items do you want(1$ : 5 Ice): "))
                     while count > 0:
                         if money < count or 0:
                             print("You don't have enough money!")
                             count = 0
                         else:
                             count -= 1
-                            money -= 5
-                            Ice += 10
+                            money -= 1
+                            Ice += 5
                     else:
                         print("Your money is now at: ",money)
                         print("Your Ice is now at: ",Ice)
                 elif ItemsChoice == 2:
-                    count = int(input("How much items do you want(5$ : 10 Lemonds): "))
+                    count = int(input("How much items do you want(1$ : 5 Lemonds): "))
                     while count > 0:
                         if money < count or 0:
                             print("You don't have enough money!")
                             count = 0
                         else:
                             count -= 1
-                            money -= 5
-                            Lemonds += 10
+                            money -= 1
+                            Lemonds += 5
                     else:
                         print("Your money is now at: ",money)
                         print("Your Lemonds is now at: ",Lemonds)
                 elif ItemsChoice == 3:
-                    count = int(input("How much items do you want(5$ : 10 ): "))
+                    count = int(input("How much items do you want(1$ : 5 ): "))
                     while count > 0:
                         if money < count or 0:
                             print("You don't have enough money!")
                             count = 0
                         else:
                             count -= 1
-                            money -= 5
-                            Sugar += 10
+                            money -= 1
+                            Sugar += 5
                     else:
                         print("Your money is now at: ",money)
                         print("Your Sugar is now at: ",Sugar)
             except ValueError:
                 print("Invaild answer. Try again")
     elif choices == 2:
-        while days < 8:
-            try:
-                start = input("Would you like to start the day (Y/N): ")
-            except ValueError:
-                print("Invaild answer. Try again")
-            if start == 'Y':
-                print("Starting game")
-                dayCount = 1
-                while dayCount == 1:
-                    customers = []
-                    for i in range(0,4):
-                        customers.append(Customer())
-                    if customers[0].get_customer_attributes()["price"] >= recipeStats()["price"]:
-                        if customers[0].get_customer_attributes()["sweetness"] >= recipeStats()["sweetness"]:
-                            if customers[0].get_customer_attributes()["Ice"] >= recipeStats()["ice"]:
-                                    print("A customer has baught your lemonade")
-                                    income += recipeStats()["price"]
+        if Sugar < 1:
+            print("You don't have enough sugar to start the day.")
+            continue
+        else:
+            if Lemonds < 1:
+                print("You don't have enough lemons to start the day.")
+                continue
+            else:
+                if Ice < 1:
+                    print("You don't have enough ice to start the day.")
+                    continue
+                else:
+                    try:
+                        start = input("Would you like to start the day (Y/N): ")
+                    except ValueError:
+                        print("Invaild answer. Try again")
+                    if start == 'Y':
+                        print("Starting game")
+                        dayCount = 1
+                        while dayCount == 1:
+                            customers = []
+                            for i in range(0,4):
+                                customers.append(Customer())
+                            if customers[0].get_customer_attributes()["price"] >= recipeStats()["price"]:
+                                if customers[0].get_customer_attributes()["sweetness"] >= recipeStats()["sweetness"]:
+                                    if customers[0].get_customer_attributes()["Ice"] >= recipeStats()["ice"]:
+                                            print("A customer has baught your lemonade.✅")
+                                            income += recipeStats()["price"]
+                                    else:
+                                        print("customer thinks your lemonade is to cold")
+                                else:
+                                    print("A customer thinks your lemonade is to sweet")
+                            elif customers[0].get_customer_attributes()["sweetness"] < recipeStats()["sweetness"]:
+                                print("A customer thinks your lemonade is not sweet enough")
+                            elif customers[0].get_customer_attributes()["Ice"] < recipeStats()["ice"]:
+                                print("A customer thinks your lemonade is not cold enough")
+
                             else:
-                                print("customer thinks your lemonade is to cold")
-                        else:
-                            print("A customer thinks your lemonade is to sweet")
-                    elif customers[0].get_customer_attributes()["sweetness"] < recipeStats()["sweetness"]:
-                        print("A customer thinks your lemonade is not sweet enough")
-                    elif customers[0].get_customer_attributes()["Ice"] < recipeStats()["ice"]:
-                        print("A customer thinks your lemonade is not cold enough")
+                                print("A customer thinks your lemonade is too expensive")
+                            Ice -= 1
+                            Lemonds -= 1
+                            Sugar -= 1
+                            sleep(random.random()*0.2)
+                            if Ice < 1 :
+                                print("Day",days," has ended, you made: ",income," dollars")
+                                money += income
+                                income = 0
+                                days += 1
+                                dayCount = 0
+                                break
+                            elif Lemonds < 1 :
+                                print("Day",days," has ended, you made: ",income," dollars")
+                                money += income
+                                income = 0
+                                days += 1
+                                dayCount = 0
+                                break
+                            elif Sugar < 1 :
+                                print("Day",days," has ended, you made: ",income," dollars")
+                                money += income
+                                income = 0
+                                days += 1
+                                dayCount = 0
+                                break
 
                     else:
-                        print("A customer thinks your lemonade is too expensive")
-                    Ice -= 1
-                    Lemonds -= 1
-                    Sugar -= 1
-                    sleep(random.random()*0.2)
-                    if Ice < 1 :
-                        print("Day",days," has ended, you made: ",income," dollars")
-                        money += income
-                        income = 0
-                        days += 1
-                        dayCount = 0
-                        break
-                    elif Lemonds < 1 :
-                        print("Day",days," has ended, you made: ",income," dollars")
-                        money += income
-                        income = 0
-                        days += 1
-                        dayCount = 0
-                        break
-                    elif Sugar < 1 :
-                        print("Day",days," has ended, you made: ",income," dollars")
-                        money += income
-                        income = 0
-                        days += 1
-                        dayCount = 0
-                        break
-
-            else:
-                break   
+                        continue
