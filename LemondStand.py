@@ -1,7 +1,6 @@
 from customer import Customer
 from LemondStandRecipe import recipe
 from LemondStandRecipe import recipeStats
-from TipJar import TipAdd
 import random
 from time import sleep
 dayCount = "On"
@@ -13,7 +12,6 @@ Lemonds = 10
 Sugar = 10
 days = 1
 income = 0
-Jar = 0
 maxCustomers = 0
 while gameloop == 0:
     if days <= 8:
@@ -23,7 +21,7 @@ while gameloop == 0:
     try:
         gamemode = int(input("Chose a mode. 1[Easy] 2[Normal] 3[Hard] 4[Demon]"))
         if gamemode == 1:
-            money = 600
+            money = 400
             print("Easy mode. +400$")
             gameloop = 1
         elif gamemode == 2:
@@ -46,8 +44,14 @@ while gameloop == 0:
 while mainloop == 0:
     if days == 7:
         print("You have gotten to day 7 congrats!")
-        mainloop = 1
-        break
+        Loop = input("Do you want to keep playing or end now(Y/N): ")
+        if Loop == 'Y':
+            print("Ok good luck!")
+            days = 8
+            continue
+        else:
+            mainloop = 1
+            break
     try:
         choices = int(input("1[Buy Items] 2[Play] 3[End Game] 4[Recipe]: ")) #Play code is not here that is in a differnt file
     except ValueError:
@@ -63,7 +67,7 @@ while mainloop == 0:
     elif choices == 1:
         if money >= 0:
             try: 
-                ItemsChoice = int(input("1[Ice] 2[Lemonds] 3[Sugar] 4[Upgrades]"))
+                ItemsChoice = int(input("1[Ice] 2[Lemonds] 3[Sugar]"))
                 if ItemsChoice > 4 or ItemsChoice < 1:
                     print('Invaild answer. Try again')
                 if ItemsChoice == 1:
@@ -105,13 +109,6 @@ while mainloop == 0:
                     else:
                         print("Your money is now at: ",money)
                         print("Your Sugar is now at: ",Sugar)
-                elif ItemsChoice == 4:
-                    Tip = input("Would you like to buy a TIP JAR for 500$(Y/N): ")
-                    if Tip == "Y":
-                        if money >= 500:
-                            print("You have baught the tip jar.")
-                            Jar = 1
-                            money -= 500
                 if money <= 0:
                     print("You went bankrupt")
                     mainloop = 1
@@ -139,7 +136,6 @@ while mainloop == 0:
                         print("Starting game")
                         dayCount = 1
                         while dayCount == 1:
-                            TipIncome = TipAdd(Jar)
                             customers = []
                             for i in range(0,4):
                                 customers.append(Customer())
@@ -165,27 +161,21 @@ while mainloop == 0:
                             sleep(random.random()*0.2)
                             if Ice < 1 :
                                 print("Day",days," has ended, you made: ",income," dollars")
-                                if Jar == 1:
-                                    print(f"You made {TipIncome} dollars from the tip jar")
-                                money += income + TipIncome
+                                money += income
                                 income = 0
                                 days += 1
                                 dayCount = 0
                                 break
                             elif Lemonds < 1 :
                                 print("Day",days," has ended, you made: ",income," dollars")
-                                if Jar == 1:
-                                    print(f"You made {TipIncome} dollars from the tip jar")
-                                money += income + TipIncome
+                                money += income
                                 income = 0
                                 days += 1
                                 dayCount = 0
                                 break
                             elif Sugar < 1 :
                                 print("Day",days," has ended, you made: ",income," dollars")
-                                if Jar == 1:
-                                    print(f"You made {TipIncome} dollars from the tip jar")
-                                money += income + TipIncome
+                                money += income
                                 income = 0
                                 days += 1
                                 dayCount = 0
